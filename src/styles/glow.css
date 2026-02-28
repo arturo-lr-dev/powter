@@ -1,0 +1,34 @@
+@utility glow-sm {
+  box-shadow: var(--shadow-glow-sm);
+}
+
+@utility glow-md {
+  box-shadow: var(--shadow-glow-md);
+}
+
+@utility glow-lg {
+  box-shadow: var(--shadow-glow-lg);
+}
+
+@utility shadow-glow-sm {
+  box-shadow: var(--shadow-glow-sm);
+}
+
+@utility shadow-glow-md {
+  box-shadow: var(--shadow-glow-md);
+}
+
+@utility shadow-glow-lg {
+  box-shadow: var(--shadow-glow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-sm,
+  .glow-md,
+  .glow-lg,
+  .shadow-glow-sm,
+  .shadow-glow-md,
+  .shadow-glow-lg {
+    box-shadow: none;
+  }
+}
