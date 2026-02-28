@@ -56,7 +56,7 @@ cargo test           # Rust tests only (run from src-tauri/)
 
 ## Visual Design (CRITICAL — read docs/plans/04B-VISUAL-DESIGN-LANGUAGE.md)
 
-- Dark-first. Backgrounds are deep blue-blacks (`#06080d` to `#1a2235`), never pure black
+- Dark-first. Backgrounds are true blacks with neutral undertone (`#000000` to `#1f1f1f`), no blue tint
 - Primary accent: cyan `#00e5ff` with glow. Used for focus rings, active states, prompt prefix
 - Monospace is the PRIMARY font. The app must feel "typed, not designed"
 - Font stack: `Berkeley Mono` > `JetBrains Mono` > `Fira Code` > monospace

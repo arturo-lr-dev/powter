@@ -1,11 +1,11 @@
 @theme {
-  /* Backgrounds — deep blue-blacks, never pure black */
-  --color-bg-void: #06080d;
-  --color-bg-deep: #0a0e17;
-  --color-bg-base: #0f1420;
-  --color-bg-surface: #141b2a;
-  --color-bg-elevated: #1a2235;
-  --color-bg-hover: #1e2840;
+  /* Backgrounds — true blacks with neutral undertone */
+  --color-bg-void: #000000;
+  --color-bg-deep: #0a0a0a;
+  --color-bg-base: #111111;
+  --color-bg-surface: #181818;
+  --color-bg-elevated: #1f1f1f;
+  --color-bg-hover: #272727;
 
   /* Accent — cyan with glow variants */
   --color-accent-cyan: #00e5ff;
@@ -24,7 +24,7 @@
   --color-text-primary: #e2e8f0;
   --color-text-secondary: #94a3b8;
   --color-text-muted: #475569;
-  --color-text-disabled: #2a3550;
+  --color-text-disabled: #333333;
 
   /* Block top-border colors */
   --color-block-command: #00e5ff;
@@ -47,15 +47,15 @@
   --shadow-glow-lg: 0 0 24px var(--color-accent-cyan-glow);
 
   /* Border system */
-  --color-border-default: #1e293b;
+  --color-border-default: #222222;
   --color-border-subtle: rgba(255, 255, 255, 0.03);
   --color-border-glow: rgba(0, 229, 255, 0.19);
   --color-border-active: #00e5ff;
 
   /* Glass morphism */
-  --color-bg-overlay: rgba(15, 20, 32, 0.93);
-  --color-glass: rgba(10, 14, 23, 0.8);
-  --color-glass-heavy: rgba(10, 14, 23, 0.92);
+  --color-bg-overlay: rgba(0, 0, 0, 0.93);
+  --color-glass: rgba(10, 10, 10, 0.8);
+  --color-glass-heavy: rgba(10, 10, 10, 0.92);
 
   /* Glow system (04B) */
   --color-glow-primary: #00e5ff;
