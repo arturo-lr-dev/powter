@@ -1,11 +1,25 @@
 mod agent;
 mod ipc;
+pub mod models;
 mod notification;
 mod settings;
-mod storage;
-mod workspace;
+pub mod storage;
+pub mod workspace;
 
+use ipc::env_var_commands::{delete_env_var, get_env_vars, set_env_var};
+use ipc::notification_commands::{clear_notifications, list_notifications, mark_notification_read};
 use ipc::ping;
+use ipc::session_commands::{
+    collapse_block, get_session, get_session_blocks, list_sessions, pin_block, search_blocks,
+};
+use ipc::settings_commands::{get_all_settings, get_setting, set_setting};
+use ipc::workspace_commands::{
+    create_workspace, delete_workspace, get_git_info, get_workspace, list_workspaces,
+    read_claude_md, update_workspace, write_claude_md,
+};
+use tauri::Manager;
+use workspace::env_vars::EncryptionKey;
+use workspace::manager::ActiveWorkspace;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -29,9 +43,56 @@ pub fn run() {
                         .build(),
                 )?;
             }
+
+            // Initialize database
+            let app_data_dir = app
+                .path()
+                .app_data_dir()
+                .expect("failed to resolve app data dir");
+            let db_pool = storage::init_db(&app_data_dir).expect("failed to initialize database");
+            app.manage(db_pool);
+
+            // Initialize encryption key for env vars
+            let enc_key = EncryptionKey::load_or_generate(&app_data_dir)
+                .expect("failed to load or generate encryption key");
+            app.manage(enc_key);
+
+            // Initialize active workspace tracker
+            app.manage(ActiveWorkspace::new());
+
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![ping])
+        .invoke_handler(tauri::generate_handler![
+            ping,
+            // Workspace commands
+            create_workspace,
+            list_workspaces,
+            get_workspace,
+            update_workspace,
+            delete_workspace,
+            get_git_info,
+            read_claude_md,
+            write_claude_md,
+            // Session & block commands
+            list_sessions,
+            get_session,
+            get_session_blocks,
+            search_blocks,
+            pin_block,
+            collapse_block,
+            // Notification commands
+            list_notifications,
+            mark_notification_read,
+            clear_notifications,
+            // Settings commands
+            get_setting,
+            set_setting,
+            get_all_settings,
+            // Env var commands
+            set_env_var,
+            get_env_vars,
+            delete_env_var,
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
