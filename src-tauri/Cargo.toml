@@ -33,3 +33,8 @@ tauri-plugin-global-shortcut = "2"
 tauri-plugin-shell = "2"
 tauri-plugin-updater = "2"
 tauri-plugin-store = "2"
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+git2 = "0.19"
+ring = "0.17"
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
