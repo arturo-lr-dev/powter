@@ -4,6 +4,7 @@ import type { Workspace } from '../types/workspace'
 interface WorkspaceState {
   workspaces: Workspace[]
   activeWorkspaceId: string | null
+  activeWorkspace: Workspace | null
   loading: boolean
   setWorkspaces: (workspaces: Workspace[]) => void
   setActiveWorkspaceId: (id: string | null) => void
@@ -13,9 +14,13 @@ interface WorkspaceState {
   updateWorkspace: (id: string, updates: Partial<Workspace>) => void
 }
 
-export const useWorkspaceStore = create<WorkspaceState>((set) => ({
+export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   workspaces: [],
   activeWorkspaceId: null,
+  get activeWorkspace() {
+    const { workspaces, activeWorkspaceId } = get()
+    return workspaces.find((w) => w.id === activeWorkspaceId) ?? null
+  },
   loading: false,
   setWorkspaces: (workspaces) => set({ workspaces }),
   setActiveWorkspaceId: (id) => set({ activeWorkspaceId: id }),

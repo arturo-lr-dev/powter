@@ -6,6 +6,11 @@ mod settings;
 pub mod storage;
 pub mod workspace;
 
+use agent::process_manager::ProcessManager;
+use ipc::agent_commands::{
+    get_agent_status, list_agents, pause_agent, respond_permission, resume_agent, send_message,
+    set_permission_rule, spawn_agent, terminate_agent,
+};
 use ipc::env_var_commands::{delete_env_var, get_env_vars, set_env_var};
 use ipc::notification_commands::{clear_notifications, list_notifications, mark_notification_read};
 use ipc::ping;
@@ -60,6 +65,9 @@ pub fn run() {
             // Initialize active workspace tracker
             app.manage(ActiveWorkspace::new());
 
+            // Initialize process manager for agent subprocesses (max 5 concurrent)
+            app.manage(ProcessManager::new(5));
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -92,6 +100,16 @@ pub fn run() {
             set_env_var,
             get_env_vars,
             delete_env_var,
+            // Agent commands
+            spawn_agent,
+            terminate_agent,
+            pause_agent,
+            resume_agent,
+            list_agents,
+            get_agent_status,
+            send_message,
+            respond_permission,
+            set_permission_rule,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

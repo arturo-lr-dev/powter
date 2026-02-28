@@ -4,6 +4,7 @@ import type { Session } from '../types/session'
 import type { Block, BlockPage } from '../types/block'
 import type { AppNotification } from '../types/notification'
 import type { GitInfo } from '../types/git'
+import type { Agent } from '../types/agent'
 
 /** Ping the Rust backend to verify IPC bridge. */
 export async function ping(): Promise<string> {
@@ -103,4 +104,68 @@ export async function setSetting(namespace: string, key: string, value: string):
 
 export async function getAllSettings(namespace: string): Promise<Record<string, string>> {
   return invoke<Record<string, string>>('get_all_settings', { namespace })
+}
+
+// Agent commands
+export async function spawnAgent(params: {
+  workspaceId: string
+  sessionId: string
+  name: string
+  model: string
+  workingDirectory: string
+  systemPrompt?: string
+  envVars?: Record<string, string>
+  maxTokens?: number
+}): Promise<Agent> {
+  return invoke<Agent>('spawn_agent', {
+    workspaceId: params.workspaceId,
+    sessionId: params.sessionId,
+    name: params.name,
+    model: params.model,
+    workingDirectory: params.workingDirectory,
+    systemPrompt: params.systemPrompt,
+    envVars: params.envVars,
+    maxTokens: params.maxTokens,
+  })
+}
+
+export async function terminateAgent(agentId: string): Promise<void> {
+  await invoke('terminate_agent', { agentId })
+}
+
+export async function pauseAgent(agentId: string): Promise<void> {
+  await invoke('pause_agent', { agentId })
+}
+
+export async function resumeAgent(agentId: string): Promise<void> {
+  await invoke('resume_agent', { agentId })
+}
+
+export async function listAgents(): Promise<Agent[]> {
+  return invoke<Agent[]>('list_agents')
+}
+
+export async function getAgentStatus(agentId: string): Promise<Agent> {
+  return invoke<Agent>('get_agent_status', { agentId })
+}
+
+export async function sendMessage(agentId: string, message: string): Promise<void> {
+  await invoke('send_message', { agentId, message })
+}
+
+export async function respondPermission(
+  agentId: string,
+  requestId: string,
+  approved: boolean,
+): Promise<void> {
+  await invoke('respond_permission', { agentId, requestId, approved })
+}
+
+export async function setPermissionRule(
+  workspaceId: string,
+  toolName: string,
+  allow: boolean,
+  pattern?: string,
+): Promise<void> {
+  await invoke('set_permission_rule', { workspaceId, toolName, allow, pattern })
 }

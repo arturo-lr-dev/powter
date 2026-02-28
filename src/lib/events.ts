@@ -16,5 +16,46 @@ export const TauriEvents = {
   BLOCK_CREATED: 'block:created',
   BLOCK_UPDATED: 'block:updated',
   NOTIFICATION_CREATED: 'notification:created',
-  AGENT_STATUS_CHANGED: 'agent:status-changed',
+  // Agent events
+  AGENT_STATUS_CHANGED: 'agent:status-change',
+  AGENT_MESSAGE: 'agent:message',
+  AGENT_PERMISSION_REQUEST: 'agent:permission-request',
+  AGENT_TOKEN_UPDATE: 'agent:token-update',
+  AGENT_ERROR: 'agent:error',
 } as const
+
+export type AgentStatusChangedPayload = {
+  agentId: string
+  status: string
+  reason?: string
+}
+
+export type AgentMessagePayload = {
+  agentId: string
+  sessionId: string
+  content: unknown
+  blockType?: string
+  toolName?: string
+  toolInput?: unknown
+  toolUseId?: string
+  timestampMs: number
+}
+
+export type AgentPermissionPayload = {
+  agentId: string
+  requestId: string
+  toolName: string
+  description: string
+}
+
+export type AgentTokenUpdatePayload = {
+  agentId: string
+  inputTokens: number
+  outputTokens: number
+}
+
+export type AgentErrorPayload = {
+  agentId: string
+  errorType: string
+  message: string
+}
