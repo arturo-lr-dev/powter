@@ -7,3 +7,14 @@ export async function onEvent<T>(
 ): Promise<UnlistenFn> {
   return listen<T>(event, (e) => handler(e.payload))
 }
+
+/** Typed event names for Tauri backend events. */
+export const TauriEvents = {
+  WORKSPACE_CHANGED: 'workspace:changed',
+  WORKSPACE_DELETED: 'workspace:deleted',
+  SESSION_UPDATED: 'session:updated',
+  BLOCK_CREATED: 'block:created',
+  BLOCK_UPDATED: 'block:updated',
+  NOTIFICATION_CREATED: 'notification:created',
+  AGENT_STATUS_CHANGED: 'agent:status-changed',
+} as const

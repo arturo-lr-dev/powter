@@ -1,9 +1,16 @@
-export type NotificationLevel = 'info' | 'success' | 'warning' | 'error'
+export type NotificationCategory = 'permission' | 'error' | 'info' | 'completion'
+export type NotificationPriority = 'critical' | 'high' | 'medium' | 'low'
 
 export interface AppNotification {
   id: string
-  level: NotificationLevel
+  workspaceId: string | null
+  sessionId: string | null
+  category: NotificationCategory
+  priority: NotificationPriority
   title: string
-  message?: string
-  createdAt: string
+  body: string | null
+  isRead: boolean
+  createdAt: number
+  actionType: string | null
+  actionPayload: string | null
 }

@@ -46,6 +46,51 @@
   --shadow-glow-md: 0 0 12px var(--color-accent-cyan-glow);
   --shadow-glow-lg: 0 0 24px var(--color-accent-cyan-glow);
 
+  /* Border system */
+  --color-border-default: #1e293b;
+  --color-border-subtle: rgba(255, 255, 255, 0.03);
+  --color-border-glow: rgba(0, 229, 255, 0.19);
+  --color-border-active: #00e5ff;
+
+  /* Glass morphism */
+  --color-bg-overlay: rgba(15, 20, 32, 0.93);
+  --color-glass: rgba(10, 14, 23, 0.8);
+  --color-glass-heavy: rgba(10, 14, 23, 0.92);
+
+  /* Glow system (04B) */
+  --color-glow-primary: #00e5ff;
+  --color-glow-primary-dim: #00b8d4;
+  --color-glow-primary-bg: rgba(0, 229, 255, 0.06);
+  --color-glow-secondary: #a78bfa;
+  --color-glow-success: #34d399;
+  --color-glow-warning: #fbbf24;
+  --color-glow-error: #f87171;
+  --color-glow-info: #60a5fa;
+
+  /* Depth shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 8px rgba(0, 229, 255, 0.02);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 229, 255, 0.03);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 229, 255, 0.05);
+  --shadow-glow: 0 0 30px rgba(0, 229, 255, 0.15);
+
+  /* Typography scale */
+  --font-size-xs: 0.6875rem;
+  --font-size-sm: 0.75rem;
+  --font-size-base: 0.8125rem;
+  --font-size-md: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
   /* Animation easing */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
