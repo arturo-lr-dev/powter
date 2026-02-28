@@ -1,7 +1,8 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, act } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import App from './App'
+import { useUiStore } from './stores/uiStore'
 
 function renderWithProviders(ui: React.ReactElement) {
   const queryClient = new QueryClient({
@@ -10,16 +11,37 @@ function renderWithProviders(ui: React.ReactElement) {
   return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>)
 }
 
+beforeEach(() => {
+  useUiStore.setState({ commandPaletteOpen: false })
+})
+
 describe('App', () => {
-  it('renders title', () => {
+  it('renders the three-panel layout', () => {
     renderWithProviders(<App />)
-    expect(screen.getByText('POWTER')).toBeInTheDocument()
+    expect(screen.getByLabelText('Workspace sidebar')).toBeInTheDocument()
+    expect(screen.getByLabelText('Prompt input')).toBeInTheDocument()
   })
 
-  it('shows connected status after ping', async () => {
+  it('renders sidebar navigation', () => {
     renderWithProviders(<App />)
-    await waitFor(() => {
-      expect(screen.getByText('IPC CONNECTED')).toBeInTheDocument()
+    expect(screen.getByLabelText('Workspace sidebar')).toBeInTheDocument()
+    expect(screen.getByLabelText('New workspace')).toBeInTheDocument()
+    expect(screen.getByLabelText('Settings')).toBeInTheDocument()
+  })
+
+  it('renders main panel with empty state', () => {
+    renderWithProviders(<App />)
+    expect(screen.getByText('No active session')).toBeInTheDocument()
+  })
+
+  it('opens command palette when store is toggled', async () => {
+    renderWithProviders(<App />)
+    expect(screen.queryByPlaceholderText('Type a command...')).not.toBeInTheDocument()
+
+    act(() => {
+      useUiStore.getState().setCommandPaletteOpen(true)
     })
+
+    expect(await screen.findByPlaceholderText('Type a command...')).toBeInTheDocument()
   })
 })

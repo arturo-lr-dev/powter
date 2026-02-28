@@ -13,3 +13,18 @@ vi.mock('@tauri-apps/api/core', () => ({
 vi.mock('@tauri-apps/api/event', () => ({
   listen: vi.fn(async () => () => {}),
 }))
+
+// Mock react-hotkeys-hook to avoid DOM keyboard binding issues in tests
+vi.mock('react-hotkeys-hook', () => ({
+  useHotkeys: vi.fn(),
+}))
+
+// Polyfill ResizeObserver for cmdk in jsdom
+globalThis.ResizeObserver = class ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as unknown as typeof globalThis.ResizeObserver
+
+// Polyfill scrollIntoView for cmdk in jsdom
+Element.prototype.scrollIntoView = vi.fn()
