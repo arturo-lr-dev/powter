@@ -1,9 +1,9 @@
-import { Bot, Bell, Cog } from 'lucide-react'
 import { useUiStore } from '../../stores/uiStore'
+import { useWorkspaceStore } from '../../stores/workspaceStore'
 import { Tabs } from '../shared/Tabs'
-import { EmptyState } from '../shared/EmptyState'
-import { ScrollArea } from '../shared/ScrollArea'
 import { ResizablePanel } from '../shared/ResizablePanel'
+import { AgentDashboard } from '../agents/AgentDashboard'
+import { NotificationCenter } from '../notifications/NotificationCenter'
 
 const tabs = [
   { id: 'agents' as const, label: 'Agents' },
@@ -11,24 +11,13 @@ const tabs = [
   { id: 'config' as const, label: 'Config' },
 ]
 
-const panelIcons = {
-  agents: <Bot />,
-  notifications: <Bell />,
-  config: <Cog />,
-}
-
-const panelDescriptions = {
-  agents: 'No agents running. Start one from the prompt.',
-  notifications: 'No notifications yet.',
-  config: 'Workspace configuration will appear here.',
-}
-
 export function RightPanel() {
   const open = useUiStore((s) => s.rightPanelOpen)
   const activeTab = useUiStore((s) => s.rightPanelTab)
   const setTab = useUiStore((s) => s.setRightPanelTab)
   const setPanelSizes = useUiStore((s) => s.setPanelSizes)
   const panelSize = useUiStore((s) => s.panelSizes.right)
+  const activeWorkspace = useWorkspaceStore((s) => s.activeWorkspace)
 
   if (!open) return null
 
@@ -47,13 +36,17 @@ export function RightPanel() {
           activeTab={activeTab}
           onTabChange={(id) => setTab(id as typeof activeTab)}
         />
-        <ScrollArea className="flex-1 p-3">
-          <EmptyState
-            icon={panelIcons[activeTab]}
-            title={`No ${activeTab}`}
-            description={panelDescriptions[activeTab]}
-          />
-        </ScrollArea>
+        <div className="flex-1 overflow-hidden">
+          {activeTab === 'agents' && activeWorkspace ? (
+            <AgentDashboard workspaceId={activeWorkspace.id} />
+          ) : activeTab === 'notifications' ? (
+            <NotificationCenter />
+          ) : (
+            <div className="p-3 text-xs font-mono text-[var(--text-ghost)]">
+              Select a workspace to view configuration.
+            </div>
+          )}
+        </div>
       </div>
     </ResizablePanel>
   )

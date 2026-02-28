@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { Plus, X } from 'lucide-react'
 import { Badge } from '../shared/Badge'
 import { useAgentStore } from '../../stores/agentStore'
@@ -11,17 +10,14 @@ const statusToBadgeVariant: Record<AgentStatus, 'running' | 'done' | 'error' | '
     idle: 'idle',
     paused: 'paused',
     error: 'error',
+    waiting_permission: 'running',
+    complete: 'done',
   }
 
 export function AgentTabBar() {
   const activeWorkspaceId = useWorkspaceStore((s) => s.activeWorkspaceId)
-  const agentsMap = useAgentStore((s) => s.agents)
-  const agents = useMemo(
-    () => (activeWorkspaceId ? (agentsMap[activeWorkspaceId] ?? []) : []),
-    [agentsMap, activeWorkspaceId],
-  )
-  const activeAgentId = useAgentStore((s) => s.activeAgentId)
-  const setActiveAgentId = useAgentStore((s) => s.setActiveAgentId)
+  const { agentsByWorkspace, activeAgentId, setActiveAgent } = useAgentStore()
+  const agents = activeWorkspaceId ? agentsByWorkspace(activeWorkspaceId) : []
 
   return (
     <div className="flex items-center gap-1" role="tablist" aria-label="Agent tabs">
@@ -33,7 +29,7 @@ export function AgentTabBar() {
             role="tab"
             aria-selected={isActive}
             tabIndex={isActive ? 0 : -1}
-            onClick={() => setActiveAgentId(agent.id)}
+            onClick={() => setActiveAgent(agent.id)}
             className={`flex cursor-pointer items-center gap-1.5 border-b-2 px-2 py-1 transition-all duration-[var(--duration-fast)] ${
               isActive
                 ? 'border-accent-cyan bg-accent-cyan/5'

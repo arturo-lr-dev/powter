@@ -1,2 +1,2 @@
-// Settings module.
-// Manages application preferences and configuration.
+//! Settings module.
+//! Manages application preferences and configuration.

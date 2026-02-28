@@ -1,5 +1,6 @@
 //! IPC command handlers exposed to the frontend via Tauri's invoke system.
 
+pub mod agent_commands;
 pub mod env_var_commands;
 pub mod error;
 pub mod notification_commands;
